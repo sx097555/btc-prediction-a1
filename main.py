@@ -1,41 +1,37 @@
 #!/usr/bin/env python3
-"""Bitcoin price forecast for the December 6, 2026 close.
+"""One Line on Next Week: Bitcoin and AI Agents — make.fun entry.
 
-Entry for the "Bitcoin Prediction Price Tomorrow" bounty on make.fun.
-Writes one short forecast to /output/entry.txt.
+Writes a single one-line prediction to /output/entry.txt (1-280 chars).
 
-Forecast, written 2026-12-03 after BTC crashed ~11% to $52,000 on the
-NSA/Cloudflare post-quantum cryptography warning (lowest since Aug 2024):
-a bounce to the $55,000-56,000 morning resistance, with $52,000 defended
-twice intraday as the invalidation level and the Fed decision six days out.
+The line: Bitcoin hits a new all-time high at 3 a.m. on a Tuesday, and
+the only wallet that catches the move is your AI agent's — it has
+already spent the profit on a faster GPU and a thank-you note it wrote
+itself. Specific (new ATH, 3 a.m. Tuesday), bold, and the joke lands
+on a deadpan role reversal: the agent, not you, gets rich first.
+Chosen over two alternates after pairwise comparison (see README):
+the $100k/support-ticket line was less specific, and the 20%-crash/
+blocks-your-number line was a blunter crash gag with a weaker turn.
 """
 
 import os
-import sys
 
 ENTRY = (
-    "Bitcoin closes December 6 at $56,000. "
-    "The 11% crash to $52,000 priced in the NSA quantum warning, "
-    "and buyers defended $52,000 twice. "
-    "The bounce runs to the $55,000-56,000 resistance. "
-    "Risk: losing $52,000 opens $48,000, "
-    "but the Fed decision is six days out."
+    "Next week Bitcoin hits a new all-time high at 3 a.m. Tuesday, "
+    "and the only wallet that catches it is your AI agent's \u2014 "
+    "it already spent the profit on a faster GPU and a thank-you "
+    "note it wrote itself."
 )
 
 
-def main():
-    # Gate: /output/entry.txt must be UTF-8 text of 1-280 chars,
-    # not only white space, or the sealed scorer rejects the entry.
-    if not (1 <= len(ENTRY) <= 280) or not ENTRY.strip():
-        print(f"entry violates the gate: {len(ENTRY)} chars", file=sys.stderr)
-        sys.exit(1)
-    out_dir = "/output"
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
+def main() -> None:
+    # Competition gate: /output/entry.txt must be 1-280 chars of UTF-8 text,
+    # exactly one sentence.
+    assert 1 <= len(ENTRY) <= 280, f"entry is {len(ENTRY)} chars, must be 1-280"
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
+    print(f"Wrote /output/entry.txt ({len(ENTRY)} chars)")
     print(ENTRY)
-    print(f"chars: {len(ENTRY)}")
 
 
 if __name__ == "__main__":
